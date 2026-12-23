@@ -49,6 +49,9 @@ Um evento pode ter **várias categorias** — relação muitos-para-muitos via `
 - **Filtrar por categoria** (usado em `genero.html`): precisa do modificador `!inner` no embed para poder filtrar por ele — `events.select('*, categories!inner(name)').ilike('categories.name', genre)`.
 - **Admin (`events.html`):** o campo de categoria é um checklist multi-select das categorias já cadastradas (não cria categoria nova ali). Ao salvar, o cliente sempre apaga todos os vínculos do evento em `event_categories` e reinsere os selecionados — mais simples e correto do que calcular um diff, aceitável pelo volume baixo de categorias por evento.
 
+### Agenda: eventos já realizados
+O evento sai sozinho de todas as listagens às 6h (Brasília) do dia seguinte à data, via `UPCOMING_FILTER` em `assets/js/supabase-client.js` — toda listagem pública nova precisa de `.or(UPCOMING_FILTER)`. A página `/evento/<slug>` continua no ar, como "Evento encerrado", e segue no sitemap (`api/sitemap.js`, gerado do banco). Desativar o evento (`active = false`) tira também a página do ar.
+
 ### Autenticação e autorização
 - Login do admin = Supabase Auth (`signInWithPassword`) + checagem de uma linha própria em `panel_members`.
 - **Cargo único: `admin`.** Não existe mais distinção editor/admin — `panel_members.role` tem `check (role = 'admin')`. Simplificado em 2026-07 (era `admin`/`editor`, mas nunca havia diferença real de permissão no RLS).
