@@ -36,7 +36,7 @@ function startHeroMotion(events) {
   const poster = (ev) => [550, 'hm-black', `<div class="hm-zoom" style="height:100%">${img(ev)}</div>`];
 
   const scenes = [
-    [1500, 'hm-white hm-center', `<div class="hm-spin">${ticket('#111', '#FBD60F')}</div>`],
+    [1500, 'hm-black hm-center', `<div class="hm-spin">${ticket('#FBD60F', '#111')}</div>`],
     [1900, 'hm-black', `${bridge}<div class="hm-floripa">${[...'Floripa'].map((c, i) => `<b style="--i:${i}">${c}</b>`).join('')}</div>`],
     [900, 'hm-yellow', `<div class="hm-pattern">${ticket('#111', '#FBD60F').repeat(60)}</div>`],
   ];

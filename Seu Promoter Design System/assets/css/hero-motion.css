@@ -2,9 +2,81 @@
    As cenas são trocadas por assets/js/hero-motion.js (classe .on).
    Medidas em cqw = % da largura do painel, para escalar igual em qualquer tela. */
 .hero-split {
-  background: var(--color-primary);
+  background: #0b0a08;
+  color: #fff;
   padding: 4rem 0;
   text-align: left;
+  isolation: isolate;
+}
+
+/* ── Fundo de festa: plateia + fachos de luz + brilhos ── */
+.hero-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+
+.hero-bg-photo {
+  position: absolute;
+  inset: 0;
+  background: url('../images/reveillon.jpg') center 60% / cover;
+  animation: hero-drift 24s ease-in-out infinite alternate;
+}
+@keyframes hero-drift { from { transform: scale(1.03); } to { transform: scale(1.14) translateY(-1.5%); } }
+
+/* Escurece mais à esquerda, onde fica o texto */
+.hero-bg-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(11, 10, 8, 0.74) 0%, rgba(11, 10, 8, 0.5) 50%, rgba(11, 10, 8, 0.2) 100%),
+    linear-gradient(0deg, #0b0a08 0%, rgba(11, 10, 8, 0) 40%);
+}
+
+.hero-beam {
+  position: absolute;
+  top: -15%;
+  left: var(--x);
+  width: 22rem;
+  height: 125%;
+  background: linear-gradient(rgba(var(--c), 0.42), rgba(var(--c), 0) 80%);
+  /* Cone com borda suave, saindo do teto */
+  -webkit-mask-image: conic-gradient(from 168deg at 50% 0, transparent, #000 12deg, transparent 24deg);
+  mask-image: conic-gradient(from 168deg at 50% 0, transparent, #000 12deg, transparent 24deg);
+  transform-origin: 50% 0;
+  mix-blend-mode: screen;
+  animation: hero-sweep var(--t) ease-in-out infinite alternate;
+}
+@keyframes hero-sweep { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+
+.hero-sparks {
+  position: absolute;
+  inset: 0 0 -700px;
+  background-image:
+    radial-gradient(circle at 414px 676px, #fff 1px, transparent 2px),
+    radial-gradient(circle at 558px 106px, #FBD60F 0.8px, transparent 1.8px),
+    radial-gradient(circle at 529px 229px, #fff 0.8px, transparent 1.8px),
+    radial-gradient(circle at 454px 438px, #FBD60F 0.8px, transparent 1.8px),
+    radial-gradient(circle at 102px 574px, #FBD60F 1px, transparent 2px),
+    radial-gradient(circle at 589px 136px, #fff 0.8px, transparent 1.8px),
+    radial-gradient(circle at 600px 609px, #FBD60F 0.8px, transparent 1.8px),
+    radial-gradient(circle at 236px 57px, #fff 0.8px, transparent 1.8px),
+    radial-gradient(circle at 306px 439px, #FFE98A 1px, transparent 2px),
+    radial-gradient(circle at 594px 325px, #FBD60F 0.8px, transparent 1.8px),
+    radial-gradient(circle at 115px 605px, #FFE98A 1px, transparent 2px),
+    radial-gradient(circle at 391px 109px, #FFE98A 1px, transparent 2px),
+    radial-gradient(circle at 587px 71px, #FFE98A 0.8px, transparent 1.8px),
+    radial-gradient(circle at 518px 554px, #FFE98A 1px, transparent 2px),
+    radial-gradient(circle at 486px 609px, #fff 1.3px, transparent 2.3px),
+    radial-gradient(circle at 316px 264px, #fff 1.3px, transparent 2.3px),
+    radial-gradient(circle at 93px 598px, #FBD60F 1px, transparent 2px),
+    radial-gradient(circle at 361px 469px, #fff 1.8px, transparent 2.8px),
+    radial-gradient(circle at 130px 534px, #fff 0.8px, transparent 1.8px),
+    radial-gradient(circle at 360px 165px, #fff 1px, transparent 2px);
+  background-size: 700px 700px;
+  opacity: 0.75;
+  animation: hero-rise 38s linear infinite;
+}
+@keyframes hero-rise { to { transform: translateY(-700px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg * { animation: none; }
 }
 
 .hero-split-grid {
@@ -22,6 +94,7 @@
 }
 
 .hero-split .hero-title {
+  color: #fff;
   font-size: clamp(2.75rem, 6.6vw, 5.5rem);
   line-height: 0.82;
   letter-spacing: -0.025em;
@@ -29,6 +102,7 @@
 }
 
 .hero-split .hero-title span { display: block; white-space: nowrap; }
+.hero-split .hero-title .hl { color: #FBD60F; }
 
 .hero-split .hero-subtitle {
   font-size: 1.125rem;
@@ -38,6 +112,7 @@
 }
 
 .hero-split .search-bar { margin: 0; max-width: 32rem; }
+.hero-split .search-btn { background: #FBD60F; color: #111; }
 
 /* ── Painel ── */
 .hm {
@@ -48,6 +123,7 @@
   justify-self: end;
   overflow: hidden;
   border-radius: 6px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 24px 70px rgba(0, 0, 0, 0.6);
   background: #111;
   color: #111;
   container-type: inline-size;
@@ -59,7 +135,6 @@
 .hm-scene.on { visibility: visible; }
 .hm.is-paused * { animation-play-state: paused !important; }
 .hm-center { display: grid; place-items: center; }
-.hm-white { background: #fff; }
 .hm-yellow { background: #FBD60F; }
 .hm-black { background: #111; color: #fff; }
 .hm-gray { background: #1c1c1c; }
@@ -160,6 +235,7 @@
 
 @media (max-width: 900px) {
   .hero-split { padding: 3rem 0; }
+  .hero-bg-shade { background: linear-gradient(0deg, #0b0a08 0%, rgba(11, 10, 8, 0.62) 45%); }
   .hero-split-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
   .hero-split .hero-title { font-size: min(13.2vw, 6.6rem); }
   .hero-split .hero-subtitle { font-size: 1.0625rem; }
