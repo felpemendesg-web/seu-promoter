@@ -4,6 +4,7 @@
     { "source": "/admin", "destination": "/admin/", "permanent": false }
   ],
   "rewrites": [
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
     { "source": "/admin/(.*)", "destination": "/Seu%20Promoter%20Design%20System/admin/$1" },
     { "source": "/evento/:slug", "destination": "/api/evento?slug=:slug" },
     { "source": "/evento", "has": [{ "type": "query", "key": "id", "value": "(?<id>.*)" }], "destination": "/api/evento?id=$id" },

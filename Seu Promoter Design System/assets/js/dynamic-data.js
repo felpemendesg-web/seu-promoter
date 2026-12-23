@@ -95,6 +95,7 @@ async function loadFeaturedEvents() {
     .from('events')
     .select('*')
     .eq('active', true)
+    .or(UPCOMING_FILTER)
     .eq('featured', true)
     .order('date', { ascending: true })
     .limit(8);
@@ -117,6 +118,7 @@ async function loadEvents() {
     .from('events')
     .select('*')
     .eq('active', true)
+    .or(UPCOMING_FILTER)
     .order('date', { ascending: true })
     .limit(9);
 

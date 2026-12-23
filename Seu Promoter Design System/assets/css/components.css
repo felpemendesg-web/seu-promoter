@@ -60,7 +60,7 @@
   top: 0;
   left: 0;
   width: 100%;
-  background-color: rgba(255, 255, 255, 0.95);
+  background-color: rgba(17, 17, 17, 0.96); /* a logo tem letras brancas: exige fundo escuro */
   backdrop-filter: blur(8px);
   z-index: 1000;
   box-shadow: var(--shadow-sm);
@@ -82,15 +82,12 @@
 
 .brand-logo {
   display: block;
-  width: 154px;
+  width: 140px;
   height: auto;
-  border-radius: 9px;
 }
 
 .brand-logo-footer {
-  width: 190px;
-  border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  width: 210px;
 }
 
 .nav-links {
@@ -101,7 +98,7 @@
 
 .nav-links a {
   font-weight: 500;
-  color: var(--color-gray-800);
+  color: var(--color-gray-200);
 }
 
 .nav-links a:hover {
@@ -117,7 +114,7 @@
   flex-shrink: 0;
   background: transparent;
   border: none;
-  color: var(--color-black);
+  color: var(--color-white);
   cursor: pointer;
 }
 
@@ -266,7 +263,7 @@
   }
 
   .brand-logo {
-    width: 126px;
+    width: 116px;
   }
 
   .navbar .btn {
@@ -284,7 +281,7 @@
     right: 0;
     flex-direction: column;
     gap: 0;
-    background: var(--color-white);
+    background: var(--color-black);
     box-shadow: var(--shadow-lg);
     max-height: 0;
     overflow: hidden;
@@ -298,7 +295,7 @@
     opacity: 1;
     overflow-y: auto;
     pointer-events: auto;
-    border-top: 1px solid var(--color-gray-200);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
   }
 
   .nav-links li {
@@ -308,7 +305,7 @@
   .nav-links a {
     display: block;
     padding: 1rem 1.5rem;
-    border-bottom: 1px solid var(--color-gray-100);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .grid-3 {
@@ -335,7 +332,7 @@
 
 @media (max-width: 420px) {
   .brand-logo {
-    width: 112px;
+    width: 104px;
   }
 
   .navbar .btn {
