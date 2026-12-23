@@ -67,16 +67,14 @@ function startHeroMotion(events) {
 
   root.insertAdjacentHTML('afterbegin', scenes.map(([, cls, html]) => `<div class="hm-scene ${cls}" aria-hidden="true">${html}</div>`).join(''));
   const els = [...root.querySelectorAll('.hm-scene')];
-  const btn = document.getElementById('hero-motion-pause');
 
   // Movimento reduzido: só a assinatura, parada.
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     els[els.length - 1].classList.add('on');
-    btn.hidden = true;
     return;
   }
 
-  let current = 0, elapsed = 0, last = 0, frame = 0, visible = false, paused = false;
+  let current = 0, elapsed = 0, last = 0, frame = 0;
   els[0].classList.add('on');
 
   const tick = (now) => {
@@ -92,18 +90,10 @@ function startHeroMotion(events) {
     frame = requestAnimationFrame(tick);
   };
 
-  const sync = () => {
-    const run = visible && !paused;
-    root.classList.toggle('is-paused', !run);
+  // Só roda enquanto o painel está na tela.
+  new IntersectionObserver(([{ isIntersecting }]) => {
+    root.classList.toggle('is-paused', !isIntersecting);
     cancelAnimationFrame(frame);
-    if (run) { last = performance.now(); frame = requestAnimationFrame(tick); }
-  };
-
-  btn.addEventListener('click', () => {
-    paused = !paused;
-    btn.setAttribute('aria-label', paused ? 'Reproduzir animação' : 'Pausar animação');
-    btn.querySelector('path').setAttribute('d', paused ? 'M4 2l10 6-10 6z' : 'M3 2h4v12H3zM9 2h4v12H9z');
-    sync();
-  });
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(root);
+    if (isIntersecting) { last = performance.now(); frame = requestAnimationFrame(tick); }
+  }).observe(root);
 }
