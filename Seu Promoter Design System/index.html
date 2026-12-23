@@ -42,11 +42,12 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/css/globals.css">
   <link rel="stylesheet" href="assets/css/animations.css">
   <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/hero-motion.css">
 
   <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -274,10 +275,6 @@
 
     /* Mobile */
     @media (max-width: 768px) {
-      .hero-title {
-        font-size: 2.25rem !important;
-      }
-
       .section-title {
         font-size: 1.5rem;
       }
@@ -563,19 +560,26 @@
   </section>
 
   <!-- HERO (Moved from Top) -->
-  <section class="hero reveal-on-scroll">
-    <div class="container">
-      <h1 class="hero-title" style="max-width: 780px; margin: 0 auto 1.5rem;">O seu passaporte para as melhores festas e
-        shows da cidade</h1>
-      <p class="hero-subtitle">Descubra, acompanhe e garanta seu ingresso com desconto exclusivo do Seu Promoter
-        Floripa.</p>
-      <form class="search-bar" action="busca.html" method="get">
-        <input type="text" class="search-input" name="q" placeholder="Buscar evento, artista ou local..." required>
-        <button class="search-btn" type="submit">
-          <i data-lucide="search" style="width: 16px; height: 16px;"></i>
-          Buscar
+  <section class="hero hero-split" id="hero">
+    <div class="container hero-split-grid">
+      <div>
+        <h1 class="hero-title"><span>O seu passaporte </span><span>para as melhores </span><span>festas e shows </span><span>da cidade</span></h1>
+        <p class="hero-subtitle">Descubra, acompanhe e garanta seu ingresso com desconto exclusivo do Seu Promoter
+          Floripa.</p>
+        <form class="search-bar" action="busca.html" method="get">
+          <input type="text" class="search-input" name="q" placeholder="Buscar evento, artista ou local..." required>
+          <button class="search-btn" type="submit">
+            <i data-lucide="search" style="width: 16px; height: 16px;"></i>
+            Buscar
+          </button>
+        </form>
+      </div>
+      <!-- Cenas montadas por assets/js/hero-motion.js -->
+      <div class="hm" id="hero-motion">
+        <button type="button" class="hm-pause" id="hero-motion-pause" aria-label="Pausar animação">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>
         </button>
-      </form>
+      </div>
     </div>
   </section>
 
@@ -686,6 +690,7 @@
   <script src="assets/js/supabase-client.js"></script>
   <script src="assets/js/site-nav.js"></script>
   <script src="assets/js/interactions.js"></script>
+  <script src="assets/js/hero-motion.js"></script>
   <script src="assets/js/dynamic-data.js"></script>
 </body>
 

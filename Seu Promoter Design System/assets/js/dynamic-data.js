@@ -124,6 +124,8 @@ async function loadEvents() {
     .order('date', { ascending: true })
     .limit(9);
 
+  startHeroMotion(events);
+
   const section = document.getElementById('upcoming-section');
   if (!events || events.length === 0) { if (section) section.style.display = 'none'; return; }
 

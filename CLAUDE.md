@@ -17,6 +17,7 @@ Seu Promoter Design System/
 │   ├── js/
 │   │   ├── supabase-client.js   # client público (URL + anon key)
 │   │   ├── dynamic-data.js      # busca eventos/banners/categorias e injeta no DOM
+│   │   ├── hero-motion.js       # motion da hero da home (cenas em loop, com os flyers da agenda)
 │   │   ├── site-nav.js          # monta o menu a partir das categorias
 │   │   ├── interactions.js      # scroll reveal etc.
 │   │   └── vendor/purify.min.js # DOMPurify, vendorizado (sanitiza about_html)
