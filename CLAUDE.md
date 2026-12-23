@@ -57,7 +57,7 @@ Um evento pode ter **várias categorias** — relação muitos-para-muitos via `
   - `events` / `categories` / `banners`: leitura pública; escrita exige `is_panel_member()`.
   - Storage bucket `images`: público para leitura de objeto (sem listagem), escrita exige `is_panel_member()`.
 - `is_panel_member()` / `is_admin()` são funções `SECURITY DEFINER` com `search_path` fixo — usadas nas policies para evitar recursão de RLS.
-- **Adicionar membro** (painel → Membros → "Adicionar Membro") chama `create-admin-member` com email+senha: a função verifica que quem chama já é admin, cria a conta via `auth.admin.createUser({ email_confirm: true })` (sem depender de e-mail de confirmação) e insere o membro. Substituiu o antigo fluxo de link de convite (`invites` + `validate_invite`/`redeem_invite`), que quebrava sempre que a confirmação de e-mail do projeto estava ativa. A tabela `invites` e essas duas RPCs continuam no banco (RLS já as restringe a admin), mas são **legado morto** — não recebem novos convites.
+- **Adicionar membro** (painel → Membros → "Adicionar Membro") chama `create-admin-member` com email+senha: a função verifica que quem chama já é admin, cria a conta via `auth.admin.createUser({ email_confirm: true })` (sem depender de e-mail de confirmação) e insere o membro. Substituiu o antigo fluxo de link de convite (`invites` + `validate_invite`/`redeem_invite`), que quebrava sempre que a confirmação de e-mail do projeto estava ativa. A tabela `invites` (RLS: só admin) e essas duas RPCs continuam no banco, mas são **legado morto**: a migration 007 revogou o `execute` das duas para `anon` e `authenticated`, porque convites antigos não usados ainda permitiam virar admin.
 
 ## Fluxo de manutenção
 
@@ -77,7 +77,7 @@ Deploy manual (só se precisar pular o fluxo de PR, ex. hotfix pontual):
 vercel --prod --yes
 ```
 
-Domínio customizado: nenhum conectado ainda (site vive só na URL `*.vercel.app`). Para adicionar: Vercel dashboard → Settings → Domains → seguir os registros DNS indicados (A ou CNAME) no provedor onde o domínio foi registrado.
+Domínio de produção: `https://seupromoterfloripa.com.br` (conectado na Vercel). `www.` e `project-7dhgq.vercel.app` redirecionam para ele.
 
 ## Segurança — checklist antes de mexer em RLS/auth
 
