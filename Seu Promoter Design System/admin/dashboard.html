@@ -193,9 +193,9 @@ async function loadRecentEvents() {
 
   tbody.innerHTML = events.map(ev => `
     <tr>
-      <td><span class="fw-600">${ev.title}</span></td>
+      <td><span class="fw-600">${esc(ev.title)}</span></td>
       <td class="text-muted">${ev.date ? new Date(ev.date + 'T00:00:00').toLocaleDateString('pt-BR') : '—'}</td>
-      <td class="text-muted">${ev.categories?.name ?? '—'}</td>
+      <td class="text-muted">${ev.categories?.length ? ev.categories.map(c => esc(c.name)).join(', ') : '—'}</td>
       <td>${ev.active ? '<span class="badge badge-active">Ativo</span>' : '<span class="badge badge-inactive">Inativo</span>'}</td>
     </tr>
   `).join('');
