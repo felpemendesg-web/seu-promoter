@@ -116,8 +116,8 @@ returns boolean language sql stable security definer
 set search_path = public, pg_temp
 as $$ select exists(select 1 from public.invites where token = p_token and used = false); $$;
 
-revoke all on function public.validate_invite(uuid) from public;
-grant execute on function public.validate_invite(uuid) to anon, authenticated;
+-- Legado: ninguém executa via API (migration 007)
+revoke all on function public.validate_invite(uuid) from public, anon, authenticated;
 
 create or replace function public.redeem_invite(p_token uuid, p_name text)
 returns void language plpgsql security definer
@@ -141,8 +141,8 @@ begin
   update public.invites set used = true where id = v_invite.id;
 end; $$;
 
-revoke all on function public.redeem_invite(uuid, text) from public;
-grant execute on function public.redeem_invite(uuid, text) to authenticated;
+-- Legado: ninguém executa via API (migration 007)
+revoke all on function public.redeem_invite(uuid, text) from public, anon, authenticated;
 
 create or replace function public.claim_first_admin(p_name text)
 returns void language plpgsql security definer
