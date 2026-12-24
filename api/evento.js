@@ -3,11 +3,18 @@
 // então a versão estática servida direto do disco nunca mostraria o evento certo).
 // Rota via rewrite em vercel.json: /evento/:slug e /evento?id=<uuid> (link antigo).
 
+const fs = require('fs');
+const path = require('path');
+
 // Mesma anon key pública já usada em assets/js/supabase-client.js — leitura de
 // `events` já é liberada pelo RLS pra qualquer um, não é um segredo novo aqui.
 const SUPABASE_URL = 'https://ygbmjiosphwkwbvmgorm.supabase.co';
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlnYm1qaW9zcGh3a3didm1nb3JtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMwMTU1MzMsImV4cCI6MjA5ODU5MTUzM30.MWlbSeKa-pL4goeKmTzrANRMva6-GydkNPAyhjfHPI8';
 const SITE_URL = 'https://seupromoterfloripa.com.br';
+
+// O mesmo evento.html do site, empacotado com a função no deploy (lido do disco, sem
+// requisição HTTP a si mesma — que falhava nos previews protegidos por login).
+const TEMPLATE = path.join(__dirname, '..', 'Seu Promoter Design System', 'evento.html');
 
 const esc = (s) => (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -16,16 +23,7 @@ module.exports = async (req, res) => {
     const slug = typeof req.query.slug === 'string' ? req.query.slug : null;
     const id = typeof req.query.id === 'string' ? req.query.id : null;
 
-    // Busca o próprio evento.html já publicado neste deployment — evita duplicar
-    // o HTML dentro da função e mantém tudo sincronizado com o arquivo real.
-    const host = req.headers['x-forwarded-host'] || req.headers.host;
-    const proto = req.headers['x-forwarded-proto'] || 'https';
-    const templateRes = await fetch(`${proto}://${host}/evento`);
-    if (!templateRes.ok) {
-      res.status(502).send('Erro ao carregar a página do evento.');
-      return;
-    }
-    let html = await templateRes.text();
+    let html = fs.readFileSync(TEMPLATE, 'utf8');
 
     if (!slug && !id) {
       res.setHeader('Content-Type', 'text/html; charset=utf-8');

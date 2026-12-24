@@ -17,6 +17,7 @@ Seu Promoter Design System/
 │   ├── js/
 │   │   ├── supabase-client.js   # client público (URL + anon key)
 │   │   ├── dynamic-data.js      # busca eventos/banners/categorias e injeta no DOM
+│   │   ├── hero-motion.js       # motion da hero da home (cenas em loop, com os flyers da agenda)
 │   │   ├── site-nav.js          # monta o menu a partir das categorias
 │   │   ├── interactions.js      # scroll reveal etc.
 │   │   └── vendor/purify.min.js # DOMPurify, vendorizado (sanitiza about_html)
@@ -48,6 +49,9 @@ Um evento pode ter **várias categorias** — relação muitos-para-muitos via `
 - **Consulta:** o Supabase auto-detecta a relação many-to-many a partir das duas FKs em `event_categories` — não é preciso mencionar essa tabela no `select()`, basta `events.select('*, categories(id, name, icon)')`. Isso só funciona porque existe **um único caminho** entre `events` e `categories`; se algum dia voltar a existir uma segunda FK direta entre as duas tabelas, o embed vira ambíguo e o PostgREST erra.
 - **Filtrar por categoria** (usado em `genero.html`): precisa do modificador `!inner` no embed para poder filtrar por ele — `events.select('*, categories!inner(name)').ilike('categories.name', genre)`.
 - **Admin (`events.html`):** o campo de categoria é um checklist multi-select das categorias já cadastradas (não cria categoria nova ali). Ao salvar, o cliente sempre apaga todos os vínculos do evento em `event_categories` e reinsere os selecionados — mais simples e correto do que calcular um diff, aceitável pelo volume baixo de categorias por evento.
+
+### Agenda: eventos já realizados
+O evento sai sozinho de todas as listagens às 6h (Brasília) do dia seguinte à data, via `UPCOMING_FILTER` em `assets/js/supabase-client.js` — toda listagem pública nova precisa de `.or(UPCOMING_FILTER)`. A página `/evento/<slug>` continua no ar, como "Evento encerrado", e segue no sitemap (`api/sitemap.js`, gerado do banco). Desativar o evento (`active = false`) tira também a página do ar.
 
 ### Autenticação e autorização
 - Login do admin = Supabase Auth (`signInWithPassword`) + checagem de uma linha própria em `panel_members`.

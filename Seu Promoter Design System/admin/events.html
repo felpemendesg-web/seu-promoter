@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Eventos — Admin Seu Promoter</title>
   <meta name="robots" content="noindex, nofollow">
-  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/images/favicon.svg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/favicon-192.png">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/css/admin.css">
   <style>
     .form-section-label {
@@ -99,7 +100,7 @@
 
   <aside class="admin-sidebar" id="sidebar">
     <div class="sidebar-logo">
-      <img src="../assets/images/logo-seu-promoter.svg" alt="Seu Promoter">
+      <img src="../assets/images/logo-seu-promoter.png" width="544" height="269" alt="Seu Promoter">
     </div>
     <nav class="sidebar-nav">
       <span class="nav-section-label">Menu</span>
@@ -328,6 +329,7 @@
           Ativo (visível no site)
         </label>
       </div>
+      <p class="form-hint">Depois da data, o evento sai da agenda sozinho e o link continua funcionando. Desative só para tirar também a página do ar.</p>
     </div>
     <div class="modal-footer">
       <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
@@ -478,6 +480,9 @@ function removeInfo(i) {
 }
 
 // ── Listagem ───────────────────────────────────────────────
+// Mesma regra do site público (assets/js/supabase-client.js).
+const AGENDA_CUTOFF = new Date(Date.now() - 9 * 3600 * 1000).toISOString().slice(0, 10);
+
 async function loadEvents() {
   const { data: events } = await db
     .from('events')
@@ -511,7 +516,7 @@ async function loadEvents() {
       <td class="text-muted text-sm">${ev.date ? new Date(ev.date + 'T00:00:00').toLocaleDateString('pt-BR') : '—'}${ev.time ? ' · ' + ev.time : ''}</td>
       <td class="text-muted text-sm">${ev.categories && ev.categories.length ? ev.categories.map(c => esc(c.name)).join(', ') : '—'}</td>
       <td>${ev.featured ? '<span class="badge badge-featured">⭐ Destaque</span>' : '<span class="text-dim text-sm">—</span>'}</td>
-      <td>${ev.active ? '<span class="badge badge-active">Ativo</span>' : '<span class="badge badge-inactive">Inativo</span>'}</td>
+      <td>${ev.active ? (ev.date && ev.date < AGENDA_CUTOFF ? '<span class="badge badge-inactive" title="Fora da agenda; o link continua funcionando">Realizado</span>' : '<span class="badge badge-active">Ativo</span>') : '<span class="badge badge-inactive">Inativo</span>'}</td>
       <td>
         <div class="actions-cell">
           <button class="btn btn-icon btn-ghost" title="Editar" onclick="editEvent('${ev.id}')">
