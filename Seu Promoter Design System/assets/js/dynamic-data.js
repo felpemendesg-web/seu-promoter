@@ -4,11 +4,6 @@
 document.addEventListener('DOMContentLoaded', async () => {
   try {
     await Promise.all([loadBanners(), loadFeaturedEvents(), loadEvents(), loadGenres()]);
-
-    // Sem banner, compensa a navbar fixa na primeira seção que ficou visível
-    // (só dá pra saber qual é depois que todas decidiram se aparecem).
-    const first = [...document.querySelectorAll('main > section')].find(el => el.style.display !== 'none');
-    if (first && first.id !== 'banner-section') first.style.paddingTop = '9rem';
   } finally {
     // O loader cobre a página inteira enquanto essas seções são montadas,
     // então o usuário só vê o resultado final já pronto — nunca o "pipocar" uma a uma.

@@ -333,7 +333,7 @@
     /* Main Banner Carousel */
     .main-banner-section {
       padding: 0;
-      margin-top: 7.5rem; /* Margin to clear the fixed navbar */
+      margin-top: 3rem;
       margin-bottom: 2.5rem;
     }
 
@@ -359,7 +359,8 @@
       overflow: hidden;
     }
 
-    .main-banner-slide a {
+    .main-banner-slide a,
+    .main-banner-slide > div {
       display: block;
       width: 100%;
       height: 100%;
@@ -442,7 +443,7 @@
     /* Mobile styles for banner carousel */
     @media (max-width: 768px) {
       .main-banner-section {
-        margin-top: 5.5rem;
+        margin-top: 2rem;
         margin-bottom: 1.5rem;
       }
       .main-banner-carousel {
@@ -509,6 +510,35 @@
   </header>
 
   <main>
+  <!-- HERO (sempre em primeiro) -->
+  <section class="hero hero-split" id="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-bg-photo"></div>
+      <div class="hero-bg-shade"></div>
+      <i class="hero-beam" style="--x:-4%;--t:9s;--c:251,214,15"></i>
+      <i class="hero-beam" style="--x:24%;--t:12s;--c:255,240,190"></i>
+      <i class="hero-beam" style="--x:52%;--t:10s;--c:255,150,40"></i>
+      <i class="hero-beam" style="--x:80%;--t:13s;--c:251,214,15"></i>
+      <div class="hero-sparks"></div>
+    </div>
+    <div class="container hero-split-grid">
+      <div>
+        <h1 class="hero-title"><span>O seu passaporte </span><span>para as melhores </span><span class="hl">festas e shows </span><span>da cidade</span></h1>
+        <p class="hero-subtitle">Descubra, acompanhe e garanta seu ingresso com desconto exclusivo do Seu Promoter
+          Floripa.</p>
+        <form class="search-bar" action="busca.html" method="get">
+          <input type="text" class="search-input" name="q" placeholder="Buscar evento, artista ou local..." required>
+          <button class="search-btn" type="submit">
+            <i data-lucide="search" style="width: 16px; height: 16px;"></i>
+            Buscar
+          </button>
+        </form>
+      </div>
+      <!-- Cenas montadas por assets/js/hero-motion.js -->
+      <div class="hm" id="hero-motion"></div>
+    </div>
+  </section>
+
   <!-- MAIN BANNER CAROUSEL -->
   <!-- Sem display:none: o slide placeholder abaixo já reserva a altura certa
        (mesmo aspect-ratio do slide real) pra não causar layout shift quando
@@ -556,35 +586,6 @@
           <!-- Gerados dinamicamente via JS -->
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- HERO (Moved from Top) -->
-  <section class="hero hero-split" id="hero">
-    <div class="hero-bg" aria-hidden="true">
-      <div class="hero-bg-photo"></div>
-      <div class="hero-bg-shade"></div>
-      <i class="hero-beam" style="--x:-4%;--t:9s;--c:251,214,15"></i>
-      <i class="hero-beam" style="--x:24%;--t:12s;--c:255,240,190"></i>
-      <i class="hero-beam" style="--x:52%;--t:10s;--c:255,150,40"></i>
-      <i class="hero-beam" style="--x:80%;--t:13s;--c:251,214,15"></i>
-      <div class="hero-sparks"></div>
-    </div>
-    <div class="container hero-split-grid">
-      <div>
-        <h1 class="hero-title"><span>O seu passaporte </span><span>para as melhores </span><span class="hl">festas e shows </span><span>da cidade</span></h1>
-        <p class="hero-subtitle">Descubra, acompanhe e garanta seu ingresso com desconto exclusivo do Seu Promoter
-          Floripa.</p>
-        <form class="search-bar" action="busca.html" method="get">
-          <input type="text" class="search-input" name="q" placeholder="Buscar evento, artista ou local..." required>
-          <button class="search-btn" type="submit">
-            <i data-lucide="search" style="width: 16px; height: 16px;"></i>
-            Buscar
-          </button>
-        </form>
-      </div>
-      <!-- Cenas montadas por assets/js/hero-motion.js -->
-      <div class="hm" id="hero-motion"></div>
     </div>
   </section>
 

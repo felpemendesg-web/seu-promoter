@@ -4,7 +4,7 @@
 .hero-split {
   background: #0b0a08;
   color: #fff;
-  padding: 4rem 0;
+  padding: 9rem 0 4rem; /* topo compensa a navbar fixa */
   text-align: left;
   isolation: isolate;
 }
@@ -234,7 +234,7 @@
 @keyframes hm-sign { from { transform: scale(1.5); opacity: 0; } to { transform: none; opacity: 1; } }
 
 @media (max-width: 900px) {
-  .hero-split { padding: 3rem 0; }
+  .hero-split { padding: 9rem 0 3rem; }
   .hero-bg-shade { background: linear-gradient(0deg, #0b0a08 0%, rgba(11, 10, 8, 0.62) 45%); }
   .hero-split-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
   .hero-split .hero-title { font-size: min(13.2vw, 6.6rem); }
